@@ -1,0 +1,579 @@
+:root {
+  font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #e8e8ec;
+  background-color: #2e303f;
+
+  /* 深色高级灰系色板 */
+  --bg-base: #2e303f;        /* 深蓝灰 - 页面背景 */
+  --bg-elevated: #353849;    /* 卡片背景 */
+  --bg-input: #2a2c3a;       /* 输入框背景（更深） */
+  --bg-hover: #3a3d47;       /* 悬停态 */
+
+  --border-base: #42454f;    /* 边框 */
+  --border-light: #3a3d47;   /* 次级边框 */
+
+  --text-primary: #e8e8ec;   /* 主文字 */
+  --text-secondary: #9ca0b0; /* 次文字 */
+  --text-tertiary: #6c6f7e;  /* 三级文字 */
+
+  --accent-primary: #63938c; /* 青灰绿 - 主色 */
+  --accent-hover: #74a89f;   /* 主色悬停（亮一档） */
+  --accent-active: #527a74;  /* 主色按下（暗一档） */
+  --accent-emphasis: #eb35d0;/* 品红 - 强调色（极少使用） */
+
+  /* 阴影层级 - 深色主题用更深的阴影 */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --shadow-accent: 0 4px 16px rgba(99, 147, 140, 0.25);
+
+  /* 动效曲线 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  touch-action: manipulation;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+/* ===== 组件级 CSS class ===== */
+.page-layout {
+  min-height: 100vh;
+  background: var(--bg-base, #2e303f);
+}
+
+.page-header {
+  background: rgba(53, 56, 73, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-base, #42454f);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  height: 64px;
+}
+
+.page-content {
+  padding: 32px 24px;
+  background: var(--bg-base, #2e303f);
+}
+
+.card-base {
+  background: var(--bg-elevated, #353849);
+  border: 1px solid var(--border-base, #42454f);
+  border-radius: 8px;
+}
+
+.text-primary {
+  color: var(--text-primary, #e8e8ec);
+}
+
+.text-secondary {
+  color: var(--text-secondary, #9ca0b0);
+}
+
+/* ===== 扁平卡片 + 质感阴影 + 动效 ===== */
+
+/* Ant Design Card 增强样式 */
+.ant-card {
+  border: 1px solid var(--border-base) !important;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out);
+}
+
+.ant-card-hoverable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover) !important;
+  border-color: var(--accent-primary) !important;
+}
+
+/* 卡片点击动效 */
+.ant-card:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.12s var(--ease-in-out), box-shadow 0.12s var(--ease-in-out);
+}
+
+/* ===== Button 点击动效 ===== */
+.ant-btn {
+  transition: all 0.25s var(--ease-out);
+}
+
+.ant-btn:active {
+  transform: scale(0.97);
+  transition: transform 0.1s var(--ease-in-out);
+}
+
+.ant-btn-primary {
+  box-shadow: 0 2px 6px rgba(99, 147, 140, 0.3);
+}
+
+.ant-btn-primary:hover {
+  box-shadow: 0 4px 12px rgba(99, 147, 140, 0.4);
+  background: var(--accent-hover) !important;
+}
+
+.ant-btn-primary:active {
+  box-shadow: 0 1px 3px rgba(99, 147, 140, 0.2);
+  background: var(--accent-active) !important;
+}
+
+/* ===== Input 聚焦动效 ===== */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-password,
+.ant-select .ant-select-selector {
+  transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper:focus,
+.ant-input-affix-wrapper-focused {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 2px rgba(99, 147, 140, 0.2) !important;
+}
+
+/* ===== TipTap ProseMirror 编辑器样式 ===== */
+.ProseMirror {
+  min-height: 60vh;
+  outline: none;
+  padding: 8px 0;
+  /* 继承容器的字体设置，便于通过 FontSettingsPanel 动态调整 */
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  color: var(--text-primary);
+}
+
+.ProseMirror:focus {
+  outline: none;
+}
+
+.ProseMirror p {
+  margin: 0 0 0.8em 0;
+}
+
+.ProseMirror h1,
+.ProseMirror h2,
+.ProseMirror h3 {
+  margin: 1.2em 0 0.6em 0;
+  line-height: 1.3;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.5em;
+  margin: 0 0 0.8em 0;
+}
+
+.ProseMirror blockquote {
+  border-left: 2px solid var(--accent-primary);
+  padding-left: 1em;
+  margin: 0 0 0.8em 0;
+  color: var(--text-secondary);
+}
+
+.ProseMirror code {
+  background: var(--bg-input);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.9em;
+  color: var(--accent-primary);
+}
+
+.ProseMirror pre {
+  background: #1c1e2a;
+  color: #e8e8ec;
+  padding: 12px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 0 0 0.8em 0;
+  border: 1px solid var(--border-base);
+}
+
+.ProseMirror pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+/* Placeholder 样式 */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-tertiary);
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror-focused {
+  outline: none;
+}
+
+/* ===== 数字等宽 ===== */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 滚动条美化 ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-base);
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* ===== 抽屉/弹窗增强 ===== */
+.ant-drawer-header {
+  border-bottom: 1px solid var(--border-base);
+}
+
+.ant-modal-content {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ===== Tag 样式 ===== */
+.ant-tag {
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 1px 8px;
+  border: 1px solid var(--border-base);
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+/* ===== 强调色工具类（极少使用） ===== */
+.text-emphasis {
+  color: var(--accent-emphasis);
+}
+
+.bg-emphasis {
+  background-color: var(--accent-emphasis);
+}
+
+/* 未保存状态用强调色 */
+.save-status-unsaved {
+  color: var(--accent-emphasis);
+}
+
+/* ===== Select 下拉菜单深色主题 ===== */
+.ant-select-dropdown {
+  background: #353849 !important;
+  border: 1px solid #42454f !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+.ant-select-item {
+  color: #e8e8ec !important;
+}
+
+.ant-select-item-option-active {
+  background: #3a3d47 !important;
+}
+
+.ant-select-item-option-selected {
+  background: #63938c !important;
+  color: #fff !important;
+  font-weight: 500;
+}
+
+.ant-select-item-option-selected .ant-select-item-option-content {
+  color: #fff !important;
+}
+
+.ant-select-item-option-disabled {
+  color: #6c6f7e !important;
+}
+
+/* Select 选择器本身（已选中值显示） */
+.ant-select .ant-select-selection-item {
+  color: #e8e8ec !important;
+}
+
+.ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  background-color: #2a2c3a !important;
+  border-color: #42454f !important;
+  color: #e8e8ec !important;
+}
+
+.ant-select-focused:not(.ant-select-disabled).ant-select:not(.ant-select-customize-input) .ant-select-selector {
+  border-color: #63938c !important;
+  box-shadow: 0 0 0 2px rgba(99, 147, 140, 0.2) !important;
+}
+
+/* 箭头图标 */
+.ant-select-arrow {
+  color: #9ca0b0 !important;
+}
+
+/* ===== 编辑器容器宽度（响应式） ===== */
+.editor-container {
+  width: 80vw;
+  margin: 0 auto;
+  /* 默认字体设置（与 DEFAULT_FONT_SETTINGS 保持一致），作为 inline style 的兜底 */
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+@media (max-width: 767px) {
+  .editor-container {
+    width: 95vw;
+  }
+}
+
+/* ===== 聚气条（EnergyBar）流光动画 ===== */
+@keyframes energyBarShimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.energy-bar-fill {
+  background-size: 200% 100%;
+  animation: energyBarShimmer 2.4s linear infinite;
+}
+
+/* ===== AI 分析 Modal 动画 keyframes ===== */
+@keyframes aiRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes aiRotateReverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes aiPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes aiShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes aiGradientText {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 结算弹窗入场动画：淡入 + scale 0.95→1 */
+@keyframes aiResultEnter {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ai-result-enter {
+  animation: aiResultEnter 0.4s var(--ease-out) both;
+}
+
+/* AI 分析 loading 旋转光环层 */
+.ai-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ai-ring-1 {
+  animation: aiRotate 4s linear infinite;
+}
+
+.ai-ring-2 {
+  animation: aiRotateReverse 6s linear infinite;
+}
+
+.ai-ring-3 {
+  animation: aiRotate 8s linear infinite;
+}
+
+/* 中心粒子脉动 */
+.ai-core {
+  animation: aiPulse 2s ease-in-out infinite;
+}
+
+/* 进度条 shimmer 流光 */
+.ai-progress-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(99, 147, 140, 0.2) 0%,
+    rgba(99, 147, 140, 0.5) 40%,
+    rgba(235, 53, 208, 0.7) 50%,
+    rgba(99, 147, 140, 0.5) 60%,
+    rgba(99, 147, 140, 0.2) 100%
+  );
+  background-size: 200% 100%;
+  animation: aiShimmer 1.8s linear infinite;
+}
+
+/* 渐变文字（loading 提示） */
+.ai-gradient-text {
+  background: linear-gradient(
+    90deg,
+    #63938c,
+    #eb35d0,
+    #f7d046,
+    #63938c
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: aiGradientText 3s ease-in-out infinite;
+}
+
+/* 中心粒子环绕动画 */
+@keyframes aiOrbit {
+  from { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+}
+
+@keyframes aiOrbitReverse {
+  from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  to { transform: rotate(-360deg) translateX(60px) rotate(360deg); }
+}
+
+.ai-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ===== 尊重用户的动效偏好 ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ===== 键盘可访问性：聚焦态轮廓 ===== */
+/* Dashboard 作品卡片与 NovelDetail 章节行 role="button" 元素的键盘聚焦反馈 */
+.novel-card:focus-visible,
+.chapter-row:focus-visible {
+  outline: 2px solid var(--accent-primary, #63938c);
+  outline-offset: 2px;
+}
+
+/* ===== 编辑器页面公共样式 ===== */
+
+/* 编辑器顶部 Header（普通模式） */
+/* 通过 .ant-layout-header.editor-page-header 提升选择器特异性（0,2,0）覆盖 Ant Design Header 默认样式，避免使用 !important */
+.ant-layout-header.editor-page-header {
+  background: rgba(53, 56, 73, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #42454f;
+  height: 56px;
+  line-height: 56px;
+}
+
+/* 保存状态栏 */
+.save-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #9ca0b0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 专注模式浮动字数统计 */
+.focus-word-count {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  padding: 6px 16px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #e0e0e0;
+  border-radius: 16px;
+  font-size: 13px;
+  opacity: 0.5;
+  transition: opacity 0.2s;
+  user-select: none;
+  cursor: default;
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-word-count:hover {
+  opacity: 1;
+}
+
+/* ===== 工具栏响应式：窄屏隐藏按钮文字 ===== */
+@media (max-width: 1024px) {
+  .editor-page-header .ant-btn > span:not(.anticon) {
+    display: none;
+  }
+}
+
+/* ===== 浮动字数统计交互 ===== */
+.floating-word-count {
+  opacity: 0.5;
+  transition: opacity 0.2s ease-in-out;
+  user-select: none;
+  cursor: default;
+}
+
+.floating-word-count:hover {
+  opacity: 1;
+}
+
+/* ===== 工具栏响应式优化 ===== */
+@media (max-width: 1024px) {
+  .btn-label {
+    display: none !important;
+  }
+}
