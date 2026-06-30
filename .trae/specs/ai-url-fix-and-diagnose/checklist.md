@@ -1,0 +1,17 @@
+- [x] `application.yml` 中 `spring.ai.openai.base-url` 值为 `https://dashscope.aliyuncs.com/compatible-mode`（不含 `/v1`）
+- [x] `AiConfigService.java` 中 `@Value` 默认 base-url 为 `https://dashscope.aliyuncs.com/compatible-mode`
+- [x] `SpringAIConfig.java` 中 `@Value` 默认 base-url 为 `https://dashscope.aliyuncs.com/compatible-mode`
+- [x] `AiConfigService.initDefaultConfig()` 能检测旧 base-url（含 `/v1`）并自动同步
+- [x] `application.yml` 配置了 `logging.file.name` 指向 `logs/ai-novel-writer.log`
+- [x] 日志文件编码配置为 UTF-8（`logging.charset.file: UTF-8`）
+- [x] 日志文件滚动策略已配置（按天，保留 7 天）
+- [x] `AiConfigController.diagnose()` 返回完整请求 URL、请求体、响应状态码、响应体
+- [x] 诊断接口日志打印实际请求的完整 URL
+- [x] 前端 AI 配置页面有"诊断"按钮
+- [x] 诊断按钮点击后调用 `GET /api/v1/ai/diagnose?model={model}` 接口
+- [x] 诊断结果以 Modal 或 Card 形式展示，包含 URL、HTTP 状态码、响应体
+- [x] 写作页面编辑器容器宽度为窗口宽度的 80% 左右
+- [x] 编辑器宽度随窗口大小动态自适应
+- [x] 小屏幕（< 768px）上编辑器宽度至少占窗口的 95%
+- [x] 后端 `mvn compile` 编译通过
+- [x] 前端 `npm run build` 构建通过

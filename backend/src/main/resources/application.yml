@@ -1,0 +1,103 @@
+spring:
+  application:
+    name: ai-novel-writer-backend
+  
+  datasource:
+    url: jdbc:postgresql://localhost:5433/ai_novel_writer
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+    validate-on-migrate: true
+  
+  redis:
+    host: localhost
+    port: 6379
+    password: 
+    timeout: 6000ms
+  
+  # Spring AI配置
+  # 注意：AI 配置（api-key/base-url/model 等）已完全数据库化，由 AiConfigService 管理
+  # 这里仅保留最小占位配置，避免 Spring AI 自动配置报错
+  ai:
+    openai:
+      api-key: placeholder
+    # Ollama配置(本地模型)
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          model: llama3
+          temperature: 0.7
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:your-secret-key-change-this-in-production}
+  expiration: 86400000 # 24 hours in milliseconds
+  refresh-threshold: 3600000 # 1 hour - 剩余时间小于此值时自动续期
+
+# 小说写作AI辅助配置
+novel:
+  # CORS跨域配置(支持逗号分隔多个来源)
+  cors:
+    allowed-origins: ${NOVEL_CORS_ALLOWED_ORIGINS:http://localhost:3000}
+  # 数据库强制初始化：设为 true 时启动会清空并重建 AI 配置和提示词模板（用完记得改回 false）
+  db:
+    force-init: ${NOVEL_DB_FORCE_INIT:false}
+  ai:
+    # 上下文管理
+    context:
+      max-chapter-length: 2000  # 最大章节上下文长度
+      cache-ttl: 3600  # 缓存过期时间(秒)
+    # Skill 加载配置（多 Agent 全文分析）
+    skill:
+      folder: ${user.home}/.skills
+    # Agent 工作流编排配置
+    agent:
+      max-parallel: 3
+
+# 日志配置
+logging:
+  # 控制台编码设为 UTF-8，解决 Windows 控制台中文乱码
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(${LOG_LEVEL_PATTERN:-%5p}) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{36}){cyan} %clr(:){faint} %msg%n"
+  charset:
+    console: UTF-8
+    file: UTF-8
+  file:
+    name: logs/ai-novel-writer.log
+    max-size: 10MB
+    max-history: 7
+    total-size-cap: 100MB
+  level:
+    # 业务代码：INFO 级别，记录关键业务流程
+    com.ai.novel: INFO
+    # Hibernate SQL：WARN 级别，屏蔽冗长的 SQL print
+    org.hibernate.SQL: WARN
+    org.hibernate.orm.jdbc.bind: WARN
+    org.hibernate.orm.jdbc.extract: WARN
+    org.hibernate.stat: WARN
+    org.hibernate.engine.transaction: WARN
+    # Spring AI：保留 INFO，便于观察 AI 调用链路
+    org.springframework.ai: INFO
+    # Spring AI retry：WARN，避免重试刷屏（错误已在业务层记录）
+    org.springframework.ai.retry: WARN
+    # Spring 框架其他噪音
+    org.springframework.web.servlet: WARN
+    org.springframework.web.client: WARN

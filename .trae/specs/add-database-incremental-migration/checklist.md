@@ -1,0 +1,14 @@
+- [x] pom.xml 已添加 flyway-core 依赖
+- [x] ~~pom.xml 已添加 flyway-database-postgresql 依赖~~（Spring Boot 3.2.0 自带 Flyway 9.22.3，PostgreSQL 支持内置，无需额外模块）
+- [x] application.yml 已配置 spring.flyway 配置块（enabled/locations/baseline-on-migrate/baseline-version/validate-on-migrate）
+- [x] spring.jpa.hibernate.ddl-auto 已改为 validate
+- [x] 已创建 db/migration 目录
+- [x] 已创建 V1__init_baseline.sql 基线脚本
+- [x] 已创建 V2__create_chapter_analysis_table.sql 增量脚本
+- [x] 脚本命名遵循 V{N}__{desc}.sql 约定
+- [x] 应用首次启动时 Flyway 建立 baseline 并执行 V1、V2 脚本
+- [x] 数据库出现 flyway_schema_history 表且记录 V1、V2
+- [x] 应用再次启动时 Flyway 跳过已执行脚本
+- [x] Hibernate validate 模式校验通过（实体与数据库一致）
+- [x] 新增增量脚本后启动能自动执行（V3 已验证）
+- [x] 启动日志无 Flyway 相关错误

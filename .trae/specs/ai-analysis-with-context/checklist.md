@@ -1,0 +1,32 @@
+- [x] 后端 analyzeChapter 方法签名含 previousChapters 与 outlineContext 参数
+- [x] FALLBACK_ANALYZE 提示词含 {previousChapters} 与 {outlineContext} 占位符
+- [x] 空值占位符替换为"无"
+- [x] /analyze-chapter 端点读取并透传 previousChapters、outlineContext
+- [x] 不传上下文时分析与改造前一致（向后兼容）
+- [x] 点击"AI 分析"按钮弹出分析配置弹窗
+- [x] 配置弹窗含前置章节多选区
+- [x] 前置章节列表仅含当前章节之前的章节
+- [x] 配置弹窗含大纲勾选框
+- [x] 有大纲时勾选框默认勾选且可取消
+- [x] 无大纲时勾选框禁用并提示"该小说暂无大纲"
+- [x] 配置弹窗含自定义要求输入
+- [x] 配置弹窗含"开始分析"按钮
+- [x] 点击"开始分析"关闭配置弹窗并打开 AIAnalysisModal loading
+- [x] 前置章节文本按章节序号升序拼接，格式含【第N章 标题】
+- [x] 前置章节正文完整保留不截断
+- [x] 大纲文本按卷拼接，格式含【第N卷 卷标题】+摘要+剧情节点
+- [x] includeOutline=false 或无大纲时大纲文本为空
+- [x] 分析请求传入 previousChapters 与 outlineContext 字段
+- [x] 前置章节多选区下方显示"已选 N 章，约 X 字"
+- [x] 大纲勾选区显示大纲字数（若勾选）
+- [x] 弹窗底部总计行显示"上下文总长度约 X 字（不含当前章节）"
+- [x] 长度仅提示不阻止提交（不截断、不设上限）
+- [x] 选择/取消章节时字数实时变化
+- [x] 勾选/取消大纲时总长度更新
+- [x] "上次分析"入口不受影响（直接调出历史结果）
+- [x] 专注模式与普通模式"AI 分析"按钮均改为打开配置弹窗
+- [x] Flyway V5 迁移脚本执行成功
+- [x] DB 中 analyze 模板含 previousChapters/outlineContext 占位符
+- [x] 后端 mvn compile 通过
+- [x] 前端 tsc --noEmit 通过
+- [x] 前端 vite build 通过

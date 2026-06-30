@@ -1,0 +1,24 @@
+- [x] application.yml 不再包含 novel.ai.templates.* 提示词模板配置
+- [x] PromptTemplateService 不再从 @Value 读取模板，改用 Java 常量
+- [x] 数据库为空时用 Java 常量初始化默认提示词模板
+- [x] 提示词管理页面可查看和编辑所有 7 种类型模板
+- [x] application.yml 不再包含 spring.ai.openai.* 和 novel.ai.default-provider 配置
+- [x] AiConfigService 不再从 @Value 读取配置，改用 Java 常量
+- [x] 数据库无配置时用 Java 常量创建默认配置，不再同步 yml
+- [x] AiConfig 实体新增 isDefault 字段
+- [x] AiConfigService 新增 getAllConfigs() 返回所有配置
+- [x] AiConfigService 新增 setDefaultConfig(Long id) 设置默认提供商
+- [x] AiConfigService 新增 deleteConfig(Long id) 删除配置（不允许删除默认）
+- [x] AiConfigController 新增 GET /ai/configs 列表端点
+- [x] AiConfigController 新增 PUT /ai/configs/{id}/default 设默认端点
+- [x] AiConfigController 新增 DELETE /ai/configs/{id} 删除端点
+- [x] AiCallExecutor 使用 isDefault=true 的配置创建 ChatModel
+- [x] 前端 AI 配置页面展示提供商列表
+- [x] 前端可添加新提供商（表单填写 provider/apiKey/baseUrl/model 等）
+- [x] 前端可编辑已有提供商配置
+- [x] 前端可设置默认提供商
+- [x] 前端可删除非默认提供商
+- [x] 默认提供商标记显示
+- [x] 模型列表 Tab 可正常切换到其他 Tab
+- [x] 模型列表 Tab 可正常加载模型列表
+- [x] 模型列表 Tab 可正常设置默认模型
